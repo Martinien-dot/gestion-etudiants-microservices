@@ -1,0 +1,28 @@
+# Système de Gestion Universitaire - Architecture Microservices
+
+Ce projet implémente une architecture SOA pour la gestion des notes et de l'assiduité des étudiants.
+
+## Architecture
+
+Le projet est composé de 3 microservices :
+1. **Discovery Service** (Port 8761) : Serveur Eureka.
+2. **Gestion Notes Service** (Port 8081) : Gestion des étudiants et résultats académiques.
+3. **Gestion Absence Service** (Port 8082) : Gestion de l'assiduité et pénalisation via communication inter-services (OpenFeign).
+
+## Prérequis
+
+* Docker & Docker Compose
+* Java 17 (pour le développement local)
+
+## Installation et Démarrage
+
+1.  Cloner le dépôt :
+    ```bash
+    git clone [https://github.com/VOTRE_USER/gestion-etudiants-microservices.git](https://github.com/VOTRE_USER/gestion-etudiants-microservices.git)
+    ```
+2.  Compiler les projets (si nécessaire) ou construire les images directement :
+    ```bash
+    docker-compose up --build
+    ```
+3.  Accéder au registre Eureka :
+    * URL : http://localhost:8761
