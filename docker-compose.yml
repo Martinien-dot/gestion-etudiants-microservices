@@ -1,0 +1,28 @@
+version: '3'
+services:
+  discovery-service:
+    build: ./discovery-service
+    ports:
+      - "8761:8761"
+    container_name: discovery-service
+
+  gestion-notes-service:
+    build: ./gestion-notes-service
+    ports:
+      - "8081:8081"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-service:8761/eureka/
+    depends_on:
+      - discovery-service
+    container_name: gestion-notes-service
+
+  gestion-absence-service:
+    build: ./gestion-absence-service
+    ports:
+      - "8082:8082"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-service:8761/eureka/
+    depends_on:
+      - discovery-service
+      - gestion-notes-service
+    container_name: gestion-absence-service

@@ -1,0 +1,30 @@
+/.metadata/
+
+
+# Fichiers compilés Java
+*.class
+
+# Dossiers de build Maven
+target/
+*.war
+*.ear
+*.jar
+
+# Fichiers spécifiques à Eclipse (ne pas les versionner est une bonne pratique pour le travail d'équipe)
+.classpath
+.project
+.settings/
+.springBeans
+bin/
+
+# Fichiers spécifiques à IntelliJ (au cas où)
+.idea/
+*.iml
+
+# Fichiers système et logs
+.DS_Store
+*.log
+logs/
+
+# Autres
+tmp/
